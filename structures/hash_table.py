@@ -36,7 +36,7 @@ class HashTable:
     return self._hash(key) % self._capacity
 
   def _find(self, key):
-    node = self.buckets[self._index(key)]
+    node = self._buckets[self._index(key)]
     while node is not None:
       if node.key == key:
         return node
