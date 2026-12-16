@@ -25,3 +25,82 @@ print(empty_bst.inorder())
 
 print(bst.inorder())
 
+
+print("\n=== TEST DELETE ===")
+
+bst1 = BST()
+bst1.insert(10, "A")
+bst1.insert(5, "B")
+bst1.insert(15, "C")
+
+print("Hapus leaf 5:", bst1.delete(5))
+print("Hasil:", bst1.inorder())
+
+bst2 = BST()
+bst2.insert(10, "A")
+bst2.insert(5, "B")
+bst2.insert(3, "C")
+
+print("Hapus node 5:", bst2.delete(5))
+print("Hasil:", bst2.inorder())
+
+bst3 = BST()
+bst3.insert(10, "A")
+bst3.insert(5, "B")
+bst3.insert(20, "C")
+bst3.insert(15, "D")
+bst3.insert(25, "E")
+
+print("Hapus node 10:", bst3.delete(10))
+print("Hasil:", bst3.inorder())
+
+bst4 = BST()
+bst4.insert(10, "A")
+
+print("Hapus root 10:", bst4.delete(10))
+print("Hasil:", bst4.inorder())
+
+print("Hapus key 99:", bst4.delete(99))
+
+print("\n=== PENGUJIAN TAMBAHAN DELETE ===")
+bst5 = BST()
+bst5.insert(10, "A")
+bst5.insert(15, "B")
+
+print("\n1. Hapus root dengan anak kanan")
+print("Delete 10:", bst5.delete(10))
+print("Inorder:", bst5.inorder())
+print("Root baru:", bst5.root.key if bst5.root else None)
+
+
+bst6 = BST()
+bst6.insert(20, "A")
+bst6.insert(10, "B")
+bst6.insert(30, "C")
+bst6.insert(5, "D")
+bst6.insert(15, "E")
+bst6.insert(12, "F")
+bst6.insert(17, "G")
+
+print("\n2. Hapus node bukan root dengan dua anak")
+print("Delete 10:", bst6.delete(10))
+print("Inorder:", bst6.inorder())
+
+
+bst7 = BST()
+bst7.insert(20, "A")
+bst7.insert(10, "B")
+bst7.insert(30, "C")
+bst7.insert(25, "D")
+bst7.insert(27, "E")
+bst7.insert(35, "F")
+
+print("\n3. Hapus node dengan successor yang memiliki anak kanan")
+print("Delete 20:", bst7.delete(20))
+print("Inorder:", bst7.inorder())
+
+
+bst8 = BST()
+print("\n4. Hapus dari BST kosong")
+print("Delete 10:", bst8.delete(10))
+print("Inorder:", bst8.inorder())
