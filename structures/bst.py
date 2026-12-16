@@ -65,3 +65,50 @@ class BST:
         traverse(self.root)
         return result
 
+    
+    def delete(self, key):
+        parent = None
+        current = self.root
+
+        while current is not None and current.key != key:
+            parent = current
+
+            if key < current.key:
+                current = current.left
+            else:
+                current = current.right
+
+        if current is None:
+            return False
+
+        if current.left is not None and current.right is not None:
+            successor_parent = current
+            successor = current.right
+
+            while successor.left is not None:
+                successor_parent = successor
+                successor = successor.left
+
+            current.key = successor.key
+            current.value = successor.value
+
+            parent = successor_parent
+            current = successor
+
+        if current.left is not None:
+            child = current.left
+        else:
+            child = current.right
+
+        if parent is None:
+            self.root = child
+
+        elif parent.left is current:
+            parent.left = child
+
+        else:
+            parent.right = child
+
+        return True
+
+
