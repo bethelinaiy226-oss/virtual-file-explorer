@@ -104,3 +104,41 @@ bst8 = BST()
 print("\n4. Hapus dari BST kosong")
 print("Delete 10:", bst8.delete(10))
 print("Inorder:", bst8.inorder())
+
+
+print("\n=== TEST HEIGHT ===")
+
+empty = BST()
+print("Empty height:", empty.height())
+
+single = BST()
+single.insert(10, "A")
+print("Single node height:", single.height())
+
+tree = BST()
+tree.insert(10, "A")
+tree.insert(5, "B")
+tree.insert(15, "C")
+tree.insert(3, "D")
+tree.insert(7, "E")
+
+print("Tree height:", tree.height())
+
+
+print("\n=== TEST VISITED ===")
+
+search_tree = BST()
+search_tree.insert("docs", "Folder docs")
+search_tree.insert("src", "Folder src")
+search_tree.insert("app", "Folder app")
+search_tree.insert("tmp", "Folder tmp")
+search_tree.insert("bin", "Folder bin")
+
+print("Search app:", search_tree.search("app"))
+print("Visited:", search_tree.visited)
+
+print("Search xyz:", search_tree.search("xyz"))
+print("Visited:", search_tree.visited)
+
+print("Search docs:", search_tree.search("docs"))
+print("Visited:", search_tree.visited)

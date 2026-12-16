@@ -10,6 +10,7 @@ class BSTNode:
 class BST:
     def __init__(self):
         self.root = None
+        self.visited = 0
 
     def insert(self, key, value):
         new_node = BSTNode(key, value)
@@ -37,9 +38,12 @@ class BST:
                 current = current.right
 
     def search(self, key):
+        self.visited = 0
         current = self.root
 
         while current is not None:
+            self.visited += 1
+
             if key == current.key:
                 return current.value
 
@@ -50,7 +54,7 @@ class BST:
                 current = current.right
 
         return None
-    
+
     def inorder(self):
         result = []
 
@@ -65,7 +69,6 @@ class BST:
         traverse(self.root)
         return result
 
-    
     def delete(self, key):
         parent = None
         current = self.root
@@ -111,4 +114,23 @@ class BST:
 
         return True
 
+    def height(self):
+        if self.root is None:
+            return -1
 
+        stack = [(self.root, 0)]
+        max_height = 0
+
+        while stack:
+            node, depth = stack.pop()
+
+            if depth > max_height:
+                max_height = depth
+
+            if node.left is not None:
+                stack.append((node.left, depth + 1))
+
+            if node.right is not None:
+                stack.append((node.right, depth + 1))
+
+        return max_height
