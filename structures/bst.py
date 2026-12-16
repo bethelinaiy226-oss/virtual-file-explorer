@@ -50,3 +50,18 @@ class BST:
                 current = current.right
 
         return None
+    
+    def inorder(self):
+        result = []
+
+        def traverse(node):
+            if node is None:
+                return
+
+            traverse(node.left)
+            result.append(node.key)
+            traverse(node.right)
+
+        traverse(self.root)
+        return result
+

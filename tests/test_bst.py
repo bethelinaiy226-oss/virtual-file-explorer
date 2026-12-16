@@ -16,3 +16,12 @@ print(bst.insert("docs", "Folder docs"))
 print("\n=== TEST SEARCH ===")
 print(bst.search("app"))
 print(bst.search("xyz"))
+
+
+print("\n=== TEST INORDER ===")
+
+empty_bst = BST()
+print(empty_bst.inorder())
+
+print(bst.inorder())
+
