@@ -95,7 +95,7 @@ class BTree:
         if entry is None or entry.deleted:
             return False
         entry.deleted = True
-        self.live_count -= 1
+        self._live_count -= 1
         return True
 
     # Range search
@@ -110,11 +110,11 @@ class BTree:
         self.last_visited += 1
         for i, entry in enumerate(node.entries):
             size = entry.key[0]
-              if not node.leaf and size >= low:
+            if not node.leaf and size >= low:
                 self._range(node.children[i], low, high, out)
             if size > high:
                 return                       
-            if size >= low:
+            if size >= low and not entry.deleted:
                 out.append(entry.key)
         if not node.leaf:
             self._range(node.children[-1], low, high, out)
