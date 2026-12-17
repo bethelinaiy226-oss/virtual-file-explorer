@@ -65,8 +65,10 @@ class BTree:
         right = _BTreeNode(leaf=node.leaf)
       
         right.entries = node.entries[mid + 1:]
-        node.entries = node.entries[:mid + 1]
-
+        node.entries = node.entries[:mid]
+        if not node.leaf:
+            right.children = node.children[mid + 1:]
+            node.children = node.children[:mid + 1]
         return median, right
 
   # Search dan lazy deletion
