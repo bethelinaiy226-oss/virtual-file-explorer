@@ -1,4 +1,4 @@
-from hash_table import HashTable
+from structures.hash_table import HashTable
 
 def find_colliding_pair(ht):
     base = "/file0"
@@ -97,7 +97,3 @@ def test_delete_after_resize():
     assert len(ht) == 50
     assert ht.get("f1") == 1
     assert ht.get("f2") is None
-
-if __name__ == "__main__":
-    import run_tests
-    run_tests.run_module("test_hash")
