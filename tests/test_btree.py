@@ -1,5 +1,5 @@
 import random
-from btree import BTree
+from structures.btree import BTree
 
 ORDERS = [3, 4, 5, 16, 128]
 
@@ -99,7 +99,3 @@ def test_larger_order_visits_fewer_nodes():
         tree.range_search(40000, 41000)
         visited.append(tree.last_visited)
     assert visited[0] > visited[1] > visited[2]
-
-if __name__ == "__main__":
-    import run_tests
-    run_tests.run_module("test_btree")
