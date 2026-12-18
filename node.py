@@ -2,7 +2,7 @@ from structures.bst import BST
 
 FILE = "file"
 FOLDER = "folder"
-SYMLINK = "link"
+SYMLINK = "symlink"
 
 class Node:
     def __init__(self, node_id, name, kind, path, parent, size=0, target_path=None):
