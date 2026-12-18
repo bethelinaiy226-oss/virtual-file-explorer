@@ -11,29 +11,42 @@ class BST:
     def __init__(self):
         self.root = None
         self.visited = 0
+        self._size = 0
+
+    def __len__(self):
+        return self._size
+
+    def is_empty(self):
+        return self.root is None
 
     def insert(self, key, value):
+        self.visited = 0
         new_node = BSTNode(key, value)
 
         if self.root is None:
             self.root = new_node
+            self._size += 1
             return True
 
         current = self.root
 
         while True:
+            self.visited += 1
+            
             if key == current.key:
                 return False
 
             elif key < current.key:
                 if current.left is None:
                     current.left = new_node
+                    self._size += 1
                     return True
                 current = current.left
 
             else:
                 if current.right is None:
                     current.right = new_node
+                    self._size += 1
                     return True
                 current = current.right
 
@@ -55,16 +68,24 @@ class BST:
 
         return None
 
-    def inorder(self):
-        result, stack, node = [], [], self.root
-        while stack or node is not None:
-            while node is not None:
-                stack.append(node)
-                node = node.left
-            node = stack.pop()
-            result.append(node.key)
-            node = node.right
+    def _inorder_nodes(self):
+        result, stack, current = [], [], self.root
+        
+        while stack or current is not None:
+            while current is not None:
+                stack.append(current)
+                current = current.left
+                
+            current = stack.pop()
+            result.append(current)
+            current = current.right
         return result
+
+    def inorder(self):
+        return [node.key for node in self._inorder_nodes()]
+
+    def items(self):
+        return [(node.key, node.value) for node in self._inorder_nodes()]
 
     def delete(self, key):
         parent = None
@@ -108,7 +129,8 @@ class BST:
 
         else:
             parent.right = child
-
+            
+        self._size -= 1
         return True
 
     def height(self):
