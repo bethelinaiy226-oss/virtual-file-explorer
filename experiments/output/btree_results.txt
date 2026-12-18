@@ -5,6 +5,7 @@ Random seed       : 42
 Jumlah query ada  : 1000
 Jumlah query tidak ada: 100
 Metrik: jumlah node B-Tree yang dikunjungi
+Query range (find): 50 query per lebar [10, 100, 500]
 
 ORDER 3
 -------------------------------------------------------
@@ -16,6 +17,9 @@ Visited minimum    : 1
 Visited maksimum   : 8
 Search gagal       : 100 kali
 Rata-rata visited  : 8.00
+Find rentang 10   (11 hasil): rata-rata 16.18, min 13, maks 21 node
+Find rentang 100  (101 hasil): rata-rata 80.86, min 74, maks 88 node
+Find rentang 500  (501 hasil): rata-rata 376.04, min 371, maks 382 node
 
 ORDER 16
 -------------------------------------------------------
@@ -27,6 +31,9 @@ Visited minimum    : 1
 Visited maksimum   : 3
 Search gagal       : 100 kali
 Rata-rata visited  : 3.00
+Find rentang 10   (11 hasil): rata-rata 4.06, min 3, maks 5 node
+Find rentang 100  (101 hasil): rata-rata 12.94, min 11, maks 15 node
+Find rentang 500  (501 hasil): rata-rata 52.90, min 51, maks 55 node
 
 ORDER 128
 -------------------------------------------------------
@@ -38,7 +45,9 @@ Visited minimum    : 1
 Visited maksimum   : 2
 Search gagal       : 100 kali
 Rata-rata visited  : 2.00
+Find rentang 10   (11 hasil): rata-rata 2.06, min 2, maks 3 node
+Find rentang 100  (101 hasil): rata-rata 2.94, min 2, maks 4 node
+Find rentang 500  (501 hasil): rata-rata 6.82, min 6, maks 8 node
 
 Catatan:
-Visited menghitung jumlah node B-Tree yang
-diperiksa selama satu operasi pencarian.
+Visited menghitung jumlah node B-Tree yang diperiksa selama satu operasi pencarian.
