@@ -13,7 +13,7 @@ class FileSystem:
         self.size_index = BTree(order=btree_order)
         self._nodes = []
 
-        root_id = self.graph.add_node("/", "FOLDER")
+        root_id = self.graph.add_node("/", FOLDER)
         self.root = Node(root_id, "/", FOLDER, "/", None)
         self._nodes.append(self.root)
         self.path_table.put("/", self.root)
