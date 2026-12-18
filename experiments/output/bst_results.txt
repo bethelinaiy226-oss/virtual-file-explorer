@@ -1,0 +1,44 @@
+EKSPERIMEN KINERJA BINARY SEARCH TREE
+=======================================================
+Jumlah data       : 1000
+Random seed       : 42
+Jumlah query ada  : 1000
+Jumlah query tidak ada: 100
+Definisi height   : jumlah edge dari root ke daun terdalam
+
+1. DATA TERURUT (ASCENDING)
+-------------------------------------------------------
+Jumlah node       : 1000
+Height            : 999
+Search berhasil   : 1000 kali
+Rata-rata visited : 500.50
+Visited minimum   : 1
+Visited maksimum  : 1000
+Search gagal      : 100 kali
+Rata-rata visited : 497.00
+
+2. DATA ACAK
+-------------------------------------------------------
+Jumlah node       : 1000
+Height            : 20
+Search berhasil   : 1000 kali
+Rata-rata visited : 12.15
+Visited minimum   : 1
+Visited maksimum  : 21
+Search gagal      : 100 kali
+Rata-rata visited : 13.16
+
+3. PERBANDINGAN KOMPLEKSITAS TEORITIS
+-------------------------------------------------------
+Data terurut:
+- Bentuk pohon cenderung miring.
+- Height dapat mencapai O(n).
+- Search dapat mencapai O(n).
+
+Data acak:
+- Bentuk pohon cenderung lebih seimbang.
+- Expected height dan search mendekati O(log n).
+- Hasil aktual bergantung pada urutan pengacakan.
+
+Catatan: visited menghitung jumlah node yang diperiksa
+selama satu operasi search, bukan waktu eksekusi.
