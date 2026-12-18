@@ -1,0 +1,44 @@
+EKSPERIMEN PENGARUH ORDER B-TREE
+=======================================================
+Jumlah data       : 1000
+Random seed       : 42
+Jumlah query ada  : 1000
+Jumlah query tidak ada: 100
+Metrik: jumlah node B-Tree yang dikunjungi
+
+ORDER 3
+-------------------------------------------------------
+Jumlah node B-Tree : 731
+Height             : 8
+Search berhasil    : 1000 kali
+Rata-rata visited  : 7.28
+Visited minimum    : 1
+Visited maksimum   : 8
+Search gagal       : 100 kali
+Rata-rata visited  : 8.00
+
+ORDER 16
+-------------------------------------------------------
+Jumlah node B-Tree : 99
+Height             : 3
+Search berhasil    : 1000 kali
+Rata-rata visited  : 2.90
+Visited minimum    : 1
+Visited maksimum   : 3
+Search gagal       : 100 kali
+Rata-rata visited  : 3.00
+
+ORDER 128
+-------------------------------------------------------
+Jumlah node B-Tree : 11
+Height             : 2
+Search berhasil    : 1000 kali
+Rata-rata visited  : 1.99
+Visited minimum    : 1
+Visited maksimum   : 2
+Search gagal       : 100 kali
+Rata-rata visited  : 2.00
+
+Catatan:
+Visited menghitung jumlah node B-Tree yang
+diperiksa selama satu operasi pencarian.
